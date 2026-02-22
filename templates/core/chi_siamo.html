@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Chi siamo — {{ SITO_NOME }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="bg-stone-900 text-white py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest mb-3">La nostra storia</p>
+    <h1 class="heading text-4xl md:text-5xl font-bold mb-4">Chi siamo</h1>
+    <p class="text-stone-400 text-xl max-w-2xl mx-auto">
+      Una passione per la storia, tramandata attraverso oggetti che il tempo non ha consumato.
+    </p>
+  </div>
+</section>
+
+<!-- Contenuto -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="prose prose-stone prose-lg max-w-none">
+    <p>
+      Antiqua nasce dalla passione per i libri rari, i manoscritti e gli oggetti che portano
+      con sé la testimonianza di epoche lontane. Ogni pezzo della nostra collezione è stato
+      selezionato con cura, verificandone la provenienza e documentandone la storia.
+    </p>
+    <p>
+      Ci rivolgiamo a collezionisti, bibliofili, storici e a chiunque ami circondarsi
+      di oggetti autentici con una storia da raccontare. La nostra mission è garantire
+      l'autenticità e la trasparenza in ogni trattativa.
+    </p>
+    <h2>La nostra selezione</h2>
+    <p>
+      La nostra collezione spazia dai libri a stampa del XV-XVIII secolo ai manoscritti,
+      dalle stampe e incisioni agli oggetti decorativi, dagli strumenti scientifici
+      ai documenti storici. Ogni pezzo è corredato da una scheda dettagliata che ne
+      descrive lo stato di conservazione, la provenienza e le caratteristiche storiche.
+    </p>
+    <h2>Autenticità e trasparenza</h2>
+    <p>
+      Ogni oggetto viene accuratamente studiato prima di essere inserito nel catalogo.
+      Le condizioni di conservazione sono descritte con onestà e le fotografie mostrano
+      lo stato reale del pezzo, imperfezioni comprese.
+    </p>
+  </div>
+
+  <div class="mt-12 text-center">
+    <a href="{% url 'contatti:contatti' %}"
+       class="inline-block px-10 py-4 bg-amber-800 hover:bg-amber-700 text-white
+              font-semibold rounded-xl transition-colors shadow-sm">
+      Contattaci
+    </a>
+  </div>
+</section>
+
+{% endblock %}

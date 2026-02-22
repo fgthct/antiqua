@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Catalogo — {{ SITO_NOME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+  <!-- Header pagina -->
+  <div class="mb-8">
+    <p class="text-amber-700 text-xs font-semibold uppercase tracking-widest mb-1">Esplora</p>
+    <h1 class="heading text-3xl md:text-4xl text-stone-900 mb-2">Catalogo</h1>
+    <p class="text-stone-500">
+      {% if totale_risultati %}
+        {{ totale_risultati }} pezzo{% if totale_risultati != 1 %}i{% endif %} trovato{% if totale_risultati != 1 %}i{% endif %}
+      {% else %}
+        Nessun risultato per i filtri selezionati
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="lg:grid lg:grid-cols-4 lg:gap-8">
+
+    <!-- ── SIDEBAR FILTRI ──────────────────────────────────── -->
+    <aside class="mb-8 lg:mb-0">
+      <form method="GET" action="{% url 'catalogo:lista' %}" id="form-filtri">
+
+        <!-- Ricerca testuale -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4 shadow-sm">
+          <label class="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-3">
+            Cerca
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              name="q"
+              value="{{ filterset.form.q.value|default:'' }}"
+              placeholder="Titolo, autore, periodo..."
+              class="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border border-stone-200
+                     focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent
+                     bg-stone-50 transition"
+            />
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Filtro Tipo -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4 shadow-sm">
+          <label class="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-3">Tipo</label>
+          <select name="tipo"
+                  onchange="this.form.submit()"
+                  class="w-full py-2.5 px-3 text-sm rounded-lg border border-stone-200
+                         focus:outline-none focus:ring-2 focus:ring-amber-500 bg-stone-50">
+            <option value="">Tutti i tipi</option>
+            {% for value, label in tipi %}
+            <option value="{{ value }}"
+                    {% if filterset.form.tipo.value == value %}selected{% endif %}>
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Filtro Categoria -->
+        {% if categorie %}
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4 shadow-sm">
+          <label class="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-3">Categoria</label>
+          <select name="categoria"
+                  onchange="this.form.submit()"
+                  class="w-full py-2.5 px-3 text-sm rounded-lg border border-stone-200
+                         focus:outline-none focus:ring-2 focus:ring-amber-500 bg-stone-50">
+            <option value="">Tutte</option>
+            {% for cat in categorie %}
+            <option value="{{ cat.pk }}"
+                    {% if filterset.form.categoria.value|stringformat:"s" == cat.pk|stringformat:"s" %}selected{% endif %}>
+              {{ cat.nome }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+        <!-- Filtro Periodo -->
+        {% if periodi %}
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4 shadow-sm">
+          <label class="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-3">Periodo storico</label>
+          <select name="periodo"
+                  onchange="this.form.submit()"
+                  class="w-full py-2.5 px-3 text-sm rounded-lg border border-stone-200
+                         focus:outline-none focus:ring-2 focus:ring-amber-500 bg-stone-50">
+            <option value="">Tutti</option>
+            {% for p in periodi %}
+            <option value="{{ p.pk }}"
+                    {% if filterset.form.periodo.value|stringformat:"s" == p.pk|stringformat:"s" %}selected{% endif %}>
+              {{ p.nome }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+        <!-- Filtro Stato -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4 shadow-sm">
+          <label class="block text-xs font-semibold text-stone-500 uppercase tracking-widest mb-3">Conservazione</label>
+          <select name="stato_conservazione"
+                  onchange="this.form.submit()"
+                  class="w-full py-2.5 px-3 text-sm rounded-lg border border-stone-200
+                         focus:outline-none focus:ring-2 focus:ring-amber-500 bg-stone-50">
+            <option value="">Qualsiasi</option>
+            {% for value, label in stati %}
+            <option value="{{ value }}"
+                    {% if filterset.form.stato_conservazione.value == value %}selected{% endif %}>
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Bottoni -->
+        <div class="flex gap-2">
+          <button type="submit"
+                  class="flex-1 py-2.5 bg-amber-800 hover:bg-amber-700 text-white text-sm
+                         font-medium rounded-lg transition-colors">
+            Cerca
+          </button>
+          <a href="{% url 'catalogo:lista' %}"
+             class="px-4 py-2.5 border border-stone-200 hover:border-stone-300 text-stone-600
+                    text-sm font-medium rounded-lg transition-colors bg-white">
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </aside>
+
+    <!-- ── GRIGLIA RISULTATI ────────────────────────────────── -->
+    <div class="lg:col-span-3">
+
+      {% if oggetti %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        {% for oggetto in oggetti %}
+        {% include "partials/card_oggetto.html" with oggetto=oggetto %}
+        {% endfor %}
+      </div>
+
+      <!-- Paginazione -->
+      {% if is_paginated %}
+      <div class="mt-10 flex justify-center">
+        <nav class="flex items-center space-x-1">
+          {% if page_obj.has_previous %}
+          <a href="?{{ query_params }}&page={{ page_obj.previous_page_number }}"
+             class="px-3 py-2 rounded-lg border border-stone-200 text-sm text-stone-600
+                    hover:bg-stone-50 hover:border-amber-300 transition-colors">
+            ←
+          </a>
+          {% endif %}
+
+          {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+          <span class="px-4 py-2 rounded-lg bg-amber-800 text-white text-sm font-medium">{{ num }}</span>
+          {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+          <a href="?{{ query_params }}&page={{ num }}"
+             class="px-4 py-2 rounded-lg border border-stone-200 text-sm text-stone-600
+                    hover:bg-stone-50 transition-colors">
+            {{ num }}
+          </a>
+          {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+          <a href="?{{ query_params }}&page={{ page_obj.next_page_number }}"
+             class="px-3 py-2 rounded-lg border border-stone-200 text-sm text-stone-600
+                    hover:bg-stone-50 hover:border-amber-300 transition-colors">
+            →
+          </a>
+          {% endif %}
+        </nav>
+      </div>
+      {% endif %}
+
+      {% else %}
+      <!-- Nessun risultato -->
+      <div class="text-center py-20">
+        <div class="w-20 h-20 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-5">
+          <svg class="w-10 h-10 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="heading text-xl text-stone-700 mb-2">Nessun risultato</h3>
+        <p class="text-stone-500 text-sm mb-6">Prova a modificare i filtri di ricerca.</p>
+        <a href="{% url 'catalogo:lista' %}"
+           class="inline-block px-6 py-2.5 bg-amber-800 text-white text-sm font-medium rounded-lg hover:bg-amber-700 transition-colors">
+          Azzera i filtri
+        </a>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+-r base.txt
+# Sviluppo locale (SQLite, nessun driver MySQL necessario)

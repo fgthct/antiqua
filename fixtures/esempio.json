@@ -1,0 +1,466 @@
+[
+  {
+    "model": "catalogo.categoria",
+    "pk": 1,
+    "fields": {
+      "nome": "Libri di Botanica",
+      "slug": "botanica",
+      "descrizione": "Erbari, florilegii e trattati di botanica dal XV al XIX secolo.",
+      "icona": "book-open",
+      "ordine": 1
+    }
+  },
+  {
+    "model": "catalogo.categoria",
+    "pk": 2,
+    "fields": {
+      "nome": "Cartografia e Atlanti",
+      "slug": "cartografia",
+      "descrizione": "Carte geografiche, portolani, atlanti e vedute di città.",
+      "icona": "map",
+      "ordine": 2
+    }
+  },
+  {
+    "model": "catalogo.categoria",
+    "pk": 3,
+    "fields": {
+      "nome": "Scienze e Filosofia",
+      "slug": "scienze-filosofia",
+      "descrizione": "Trattati scientifici, opere filosofiche e testi di medicina antica.",
+      "icona": "academic-cap",
+      "ordine": 3
+    }
+  },
+  {
+    "model": "catalogo.categoria",
+    "pk": 4,
+    "fields": {
+      "nome": "Arte e Architettura",
+      "slug": "arte-architettura",
+      "descrizione": "Volumi illustrati, incisioni d'arte e trattati di architettura.",
+      "icona": "cube",
+      "ordine": 4
+    }
+  },
+  {
+    "model": "catalogo.categoria",
+    "pk": 5,
+    "fields": {
+      "nome": "Oggetti Decorativi",
+      "slug": "oggetti-decorativi",
+      "descrizione": "Bronzi, porcellane, strumenti scientifici e oggetti da collezione.",
+      "icona": "star",
+      "ordine": 5
+    }
+  },
+  {
+    "model": "catalogo.categoria",
+    "pk": 6,
+    "fields": {
+      "nome": "Manoscritti e Documenti",
+      "slug": "manoscritti",
+      "descrizione": "Manoscritti miniati, lettere autografe e documenti storici.",
+      "icona": "document-text",
+      "ordine": 6
+    }
+  },
+
+  {
+    "model": "catalogo.periodo",
+    "pk": 1,
+    "fields": {
+      "nome": "XV secolo",
+      "slug": "xv-secolo",
+      "descrizione": "Incunaboli e prime edizioni a stampa (1450-1500).",
+      "ordine": 1
+    }
+  },
+  {
+    "model": "catalogo.periodo",
+    "pk": 2,
+    "fields": {
+      "nome": "XVI secolo",
+      "slug": "xvi-secolo",
+      "descrizione": "Rinascimento e Riforma protestante (1500-1600).",
+      "ordine": 2
+    }
+  },
+  {
+    "model": "catalogo.periodo",
+    "pk": 3,
+    "fields": {
+      "nome": "XVII secolo",
+      "slug": "xvii-secolo",
+      "descrizione": "Barocco e rivoluzione scientifica (1600-1700).",
+      "ordine": 3
+    }
+  },
+  {
+    "model": "catalogo.periodo",
+    "pk": 4,
+    "fields": {
+      "nome": "XVIII secolo",
+      "slug": "xviii-secolo",
+      "descrizione": "Illuminismo e Grand Tour (1700-1800).",
+      "ordine": 4
+    }
+  },
+  {
+    "model": "catalogo.periodo",
+    "pk": 5,
+    "fields": {
+      "nome": "XIX secolo",
+      "slug": "xix-secolo",
+      "descrizione": "Romanticismo, Positivismo e Belle Époque (1800-1900).",
+      "ordine": 5
+    }
+  },
+  {
+    "model": "catalogo.periodo",
+    "pk": 6,
+    "fields": {
+      "nome": "Art Nouveau",
+      "slug": "art-nouveau",
+      "descrizione": "Stile Liberty e Arts & Crafts (1890-1910).",
+      "ordine": 6
+    }
+  },
+
+  {
+    "model": "catalogo.oggetto",
+    "pk": 1,
+    "fields": {
+      "titolo": "Erbario delle Piante Medicinali",
+      "slug": "erbario-piante-medicinali",
+      "tipo": "libro",
+      "categoria": 1,
+      "autore": "Pietro Andrea Mattioli",
+      "editore_produttore": "Vincenzo Valgrisi, Venezia",
+      "anno_circa": "1568",
+      "periodo": 2,
+      "provenienza": "Biblioteca privata veneziana",
+      "lingua": "Latino e Italiano",
+      "descrizione_breve": "Preziosa edizione cinquecentesca del celebre erbario di Mattioli, con oltre 900 xilografie botaniche finemente incise. Esemplare in ottimo stato con legatura coeva in vitello.",
+      "descrizione": "Questa edizione del 1568, stampata dal celebre tipografo veneziano Vincenzo Valgrisi, rappresenta una delle più complete e illustrate versioni dei Discorsi di Pietro Andrea Mattioli sul De Materia Medica di Dioscoride.\n\nIl volume contiene 934 xilografie botaniche di grande qualità, molte delle quali attribuite alla bottega di Giorgio Liberale. Le tavole illustrano piante medicinali, erbe aromatiche e radici con una precisione scientifica straordinaria per l'epoca.\n\nL'esemplare presenta una legatura coeva in vitello marrone con decorazioni impresse a secco sui piatti. I nervi del dorso sono ben conservati. Il testo è stampato in caratteri tondi con capilettera decorati. Alcune pagine presentano marginalia manoscritti coevi in inchiostro bruno, probabilmente di un botanico o farmacista dell'epoca.\n\nProvenienza accertata da una biblioteca privata veneziana, con ex libris del XVIII secolo al contropiatto anteriore.",
+      "note_conservazione": "Legatura coeva in buone condizioni con lievi abrasioni agli angoli. Alcune pagine con foxing lieve. Margini integri. Ex libris manoscritto al frontespizio.",
+      "stato_conservazione": "buono",
+      "dimensioni": "32 × 22 × 6 cm",
+      "peso": "1,8 kg",
+      "materiale": "Carta vergata, legatura in vitello",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-10T10:00:00Z",
+      "aggiornato_il": "2025-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 2,
+    "fields": {
+      "titolo": "Carta Geografica del Mediterraneo",
+      "slug": "carta-geografica-mediterraneo",
+      "tipo": "stampa",
+      "categoria": 2,
+      "autore": "Joan Blaeu",
+      "editore_produttore": "Blaeu, Amsterdam",
+      "anno_circa": "circa 1650",
+      "periodo": 3,
+      "provenienza": "Collezione privata milanese",
+      "lingua": "Latino",
+      "descrizione_breve": "Magnifica carta del Mar Mediterraneo tratta dall'Atlas Maior di Blaeu, con cartigli decorati, rosa dei venti e figure allegoriche. Colorata a mano coevo.",
+      "descrizione": "Straordinaria carta geografica del Mediterraneo estratta dall'Atlas Maior di Joan Blaeu, la più grande e ambiziosa opera cartografica del XVII secolo. La carta misura 48 × 58 cm ed è stampata su carta forte di ottima qualità.\n\nLa coloratura a mano coeva, applicata con grande cura, distingue i diversi regni e province con tinte delicate di ocra, verde salvia e azzurro. I cartigli decorativi agli angoli presentano figure allegoriche rappresentanti i quattro continenti.\n\nLa rosa dei venti è finemente incisa al centro del mare, con i 32 punti cardinali chiaramente indicati. Le coste sono dettagliate con toponomastica latina. Alcune città portuali sono segnalate con il simbolo della torre.\n\nMontata su supporto antico, pronta per l'esposizione. Cornice non inclusa.",
+      "note_conservazione": "Qualche piccola mancanza nei margini bianchi, senza interessare la parte cartografata. Colori vivaci e ben conservati. Piccola piega al centro (tipica della rilegatura originale).",
+      "stato_conservazione": "ottimo",
+      "dimensioni": "48 × 58 cm",
+      "peso": "200 g",
+      "materiale": "Calcografia su carta vergata, acquerellatura coeva",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-12T10:00:00Z",
+      "aggiornato_il": "2025-01-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 3,
+    "fields": {
+      "titolo": "Globo Terrestre da Tavolo",
+      "slug": "globo-terrestre-tavolo",
+      "tipo": "oggetto",
+      "categoria": 5,
+      "autore": "Manifattura tedesca",
+      "editore_produttore": "Manifattura di Norimberga",
+      "anno_circa": "circa 1780",
+      "periodo": 4,
+      "provenienza": "Casa nobiliare toscana",
+      "lingua": "Latino e Tedesco",
+      "descrizione_breve": "Elegante globo terrestre da tavolo su base in ottone dorato. Sfera in cartapesta con fusi cartografici incisi e acquerellati. Diametro 24 cm.",
+      "descrizione": "Raro globo terrestre da tavolo di produzione tedesca, attribuibile alle manifatture di Norimberga attive nella seconda metà del Settecento. La sfera, del diametro di 24 cm, è realizzata in cartapesta rivestita da dodici fusi cartografici a stampa, successivamente acquerellati a mano.\n\nLa cartografia mostra lo stato delle conoscenze geografiche di fine Settecento: il continente australiano è rappresentato parzialmente, con la scritta Terra Australis Incognita, mentre la Siberia è denominata con i nomi delle grandi tribù nomadi allora conosciute.\n\nLa base è in ottone fuso e cesellato, dorato a fuoco, con tre piedi cabriolé in stile Rococò. Il meridiano mobile in ottone inciso permette la rotazione della sfera. I tropici e i circoli polari sono segnati con linee dorate.\n\nOggetto di straordinario interesse scientifico e decorativo, proveniente da una casa nobiliare toscana dove era conservato da generazioni.",
+      "note_conservazione": "Piccole lacune nella coloratura originale in due punti del Pacifico. Base in ottone con normale patina d'epoca. Meccanismo di rotazione funzionante.",
+      "stato_conservazione": "buono",
+      "dimensioni": "Diametro sfera 24 cm, altezza totale 38 cm",
+      "peso": "1,2 kg",
+      "materiale": "Cartapesta, fusi cartografici a stampa acquerellati, base in ottone dorato",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-15T10:00:00Z",
+      "aggiornato_il": "2025-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 4,
+    "fields": {
+      "titolo": "Theatrum Orbis Terrarum — Ortelius",
+      "slug": "theatrum-orbis-terrarum-ortelius",
+      "tipo": "libro",
+      "categoria": 2,
+      "autore": "Abraham Ortelius",
+      "editore_produttore": "Christophe Plantin, Anversa",
+      "anno_circa": "1579",
+      "periodo": 2,
+      "provenienza": "Biblioteca ecclesiastica lombarda",
+      "lingua": "Latino",
+      "descrizione_breve": "Edizione latina del primo atlante moderno della storia. Contiene 70 carte calcografiche acquerellate coeve. Legatura del XVII secolo in pergamena rigida.",
+      "descrizione": "Esemplare dell'edizione latina del 1579 del Theatrum Orbis Terrarum di Abraham Ortelius, universalmente riconosciuto come il primo atlante moderno della storia. Pubblicato per la prima volta ad Anversa nel 1570, il Theatrum rivoluzionò la cartografia raccogliendo per la prima volta in un'opera sistematica le mappe di tutto il mondo allora conosciuto.\n\nQuesto esemplare contiene 70 carte calcografiche, tutte con acquerellatura coeva applicata con grande uniformità e qualità. I colori — verde, ocra, azzurro e rosa — sono ancora vivaci e brillanti. Le carte sono precedute dall'indice dei cartografi citati (Catalogus Auctorum) e da testi descrittivi di ciascuna regione.\n\nLa legatura del XVII secolo in pergamena rigida presenta il titolo scritto a mano sul dorso. I piatti sono solidi e ben conservati. Presenza di due ex libris sovrapposti al contropiatto: uno ecclesiastico del XVIII secolo e uno nobile del XIX.\n\nProvenienza da una biblioteca ecclesiastica lombarda, con documentazione parziale.",
+      "note_conservazione": "Legatura del XVII sec. in buono stato. Alcune carte con lievi fioriture ai margini. Carta geografica dell'America con piccola riparazione antica al margine. Testo integro.",
+      "stato_conservazione": "buono",
+      "dimensioni": "38 × 26 × 5 cm",
+      "peso": "2,1 kg",
+      "materiale": "Carta vergata, legatura in pergamena",
+      "in_evidenza": false,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-18T10:00:00Z",
+      "aggiornato_il": "2025-01-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 5,
+    "fields": {
+      "titolo": "Manoscritto Miniato — Libro d'Ore",
+      "slug": "manoscritto-miniato-libro-ore",
+      "tipo": "manoscritto",
+      "categoria": 6,
+      "autore": "Bottega fiamminga",
+      "editore_produttore": "Gand o Bruges",
+      "anno_circa": "circa 1470",
+      "periodo": 1,
+      "provenienza": "Collezione privata belga, poi svizzera",
+      "lingua": "Latino",
+      "descrizione_breve": "Raffinato Libro d'Ore fiammingo su pergamena con 12 miniature a piena pagina, bordure istoriate e capilettera in oro su fondo blu e rosso. 187 carte.",
+      "descrizione": "Eccezionale Libro d'Ore di produzione fiamminga, attribuibile alle botteghe attive a Gand o Bruges nell'ultimo quarto del XV secolo. Il manoscritto è realizzato su pergamena finissima con 187 carte e contiene il ciclo completo delle ore canoniche, il calendario con i santi del mese, le sette penitenziali e l'Ufficio dei Defunti.\n\nL'apparato decorativo è di altissima qualità: 12 miniature a piena pagina rappresentano scene della vita della Vergine e della Passione di Cristo con figure eleganti e paesaggi fiamminghi sullo sfondo. Le bordure istoriate presentano fiori, uccelli e figure grottesche su fondo d'oro. I capilettera sono alternativamente in oro su fondo blu e rosso con filigrana bianca.\n\nLa scrittura è in gotica textualis formata di mano molto regolare. La legatura è posteriore, del XVII secolo, in marocchino rosso con borchie in ottone.\n\nUn documento di provenienza del 1923 attesta il passaggio da una collezione privata belga a una svizzera.",
+      "note_conservazione": "Pergamena in ottimo stato. Una miniatura con piccolo restauro antico. Legatura del XVII sec. con piccole abrasioni. Documento di provenienza incluso.",
+      "stato_conservazione": "ottimo",
+      "dimensioni": "19 × 13 × 4 cm",
+      "peso": "650 g",
+      "materiale": "Pergamena, tempere e oro in foglia, legatura in marocchino rosso",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-20T10:00:00Z",
+      "aggiornato_il": "2025-01-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 6,
+    "fields": {
+      "titolo": "Microscopio Solare da Tavolo",
+      "slug": "microscopio-solare-tavolo",
+      "tipo": "oggetto",
+      "categoria": 5,
+      "autore": "Attribuito a George Adams",
+      "editore_produttore": "Londra",
+      "anno_circa": "circa 1760",
+      "periodo": 4,
+      "provenienza": "Collezione scientifica privata, Inghilterra",
+      "lingua": "",
+      "descrizione_breve": "Elegante microscopio solare in ottone con custodia in mogano originale e set di 18 preparati su vetro. Firmato sul tubo ottico.",
+      "descrizione": "Raro microscopio solare da tavolo in ottone dorato, attribuito alla bottega londinese di George Adams, uno dei più rinomati costruttori di strumenti scientifici del Settecento. Lo strumento è inciso con decorazioni fogliate sul tubo e sul braccio portaoggetti.\n\nIl set comprende: il corpo principale del microscopio con oculare e tre obiettivi intercambiabili in ottone, il braccio orientabile per la messa a fuoco, il piano portaoggetti con morsetto, e un set originale di 18 preparati su vetro che includono sezioni di legno, ali di insetti, squame di pesce e sezioni di foglie.\n\nLa custodia originale in mogano massello con cerniere e serratura in ottone è in eccellente stato. L'interno è foderato in velluto rosso con alloggiamenti sagomati per ogni componente.\n\nUno strumento di straordinario valore sia scientifico che estetico, rappresentativo della grande tradizione degli ottici londinesi del XVIII secolo.",
+      "note_conservazione": "Ottone con patina uniforme d'epoca. Ottiche originali con lievi ossidazioni interne non compromettenti. Custodia in mogano eccellente. 16 dei 18 preparati integri.",
+      "stato_conservazione": "ottimo",
+      "dimensioni": "Custodia: 32 × 18 × 14 cm",
+      "peso": "2,4 kg (con custodia)",
+      "materiale": "Ottone inciso e dorato, vetro ottico, mogano, velluto",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-22T10:00:00Z",
+      "aggiornato_il": "2025-01-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 7,
+    "fields": {
+      "titolo": "De Architectura — Vitruvio",
+      "slug": "de-architectura-vitruvio",
+      "tipo": "libro",
+      "categoria": 4,
+      "autore": "Marco Vitruvio Pollione",
+      "editore_produttore": "Giambattista Albrizzi, Venezia",
+      "anno_circa": "1747",
+      "periodo": 4,
+      "provenienza": "Studio di architetto veneziano",
+      "lingua": "Latino e Italiano",
+      "descrizione_breve": "Splendida edizione settecentesca del De Architectura di Vitruvio con 66 tavole incise in rame. Legatura coeva in mezza pergamena con punte in carta marmorizzata.",
+      "descrizione": "Magnifica edizione veneziana del 1747 del De Architectura di Vitruvio, il trattato di architettura più influente dell'antichità classica e dell'intera storia dell'architettura occidentale. Pubblicata da Giambattista Albrizzi con il commento di Berardo Galiani.\n\nIl volume è impreziosito da 66 tavole calcografiche fuori testo che illustrano i cinque ordini architettonici, le macchine da guerra, i sistemi idraulici e i principi di composizione architettonica enunciati da Vitruvio. Le tavole, di grande formato, sono incise con finezza e dettaglio notevoli.\n\nLa legatura coeva in mezza pergamena con punte in carta marmorizzata a pettine nei toni del rosso e blu è in ottimo stato. Il dorso presenta titolo e fregi impressi in oro. I tagli sono spruzzati in rosso.\n\nEsemplare proveniente dallo studio di un architetto veneziano, con timbro professionale al frontespizio e alcune annotazioni a matita ai margini delle tavole.",
+      "note_conservazione": "Legatura in ottimo stato. Frontespizio con piccolo timbro. Alcune note a matita cancellabili. Tavole integre e nitide.",
+      "stato_conservazione": "ottimo",
+      "dimensioni": "40 × 27 × 4 cm",
+      "peso": "1,6 kg",
+      "materiale": "Carta vergata, legatura in mezza pergamena e carta marmorizzata",
+      "in_evidenza": false,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-01-25T10:00:00Z",
+      "aggiornato_il": "2025-01-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 8,
+    "fields": {
+      "titolo": "Encyclopédie — Diderot e d'Alembert",
+      "slug": "encyclopedie-diderot-dalembert",
+      "tipo": "libro",
+      "categoria": 3,
+      "autore": "Denis Diderot, Jean-Baptiste le Rond d'Alembert",
+      "editore_produttore": "Società Tipografica, Neuchâtel e Ginevra",
+      "anno_circa": "1779",
+      "periodo": 4,
+      "provenienza": "Biblioteca nobiliare piemontese",
+      "lingua": "Francese",
+      "descrizione_breve": "Volume VIII dell'edizione in quarto dell'Encyclopédie, contenente le celebri tavole sulle arti e mestieri. Legatura coeva in vitello maculato con tassello in marocchino rosso.",
+      "descrizione": "Importante volume dell'edizione in quarto dell'Encyclopédie ou Dictionnaire raisonné des Sciences, des Arts et des Métiers, pubblicata tra il 1777 e il 1779 dalla Société Typographique di Neuchâtel e Ginevra. Si tratta dell'edizione più diffusa dell'opera più emblematica dell'Illuminismo francese.\n\nIl volume VIII comprende le voci dalla lettera G alla lettera I, includendo voci fondamentali come Géographie, Géométrie, Gouvernement e Industrie. Particolarmente notevoli le tavole calcografiche fuori testo che illustrano con straordinaria precisione le lavorazioni artigianali e industriali dell'epoca: vetraio, gioielliere, incisore, fonderia.\n\nLa legatura coeva in vitello maculato (detto anche vitello spruzzato) con tassello in marocchino rosso al dorso è caratteristica delle legature di lusso del Settecento francese. I nervi del dorso sono decorati con fregi dorati.\n\nProveniente da una biblioteca nobiliare piemontese con stemma araldico impresso in oro sui piatti.",
+      "note_conservazione": "Legatura in buono stato con lievi abrasioni agli angoli. Stemma araldico ben leggibile. Interno fresco con lievi ossidazioni ai margini. Tavole nitide.",
+      "stato_conservazione": "buono",
+      "dimensioni": "26 × 20 × 5 cm",
+      "peso": "1,1 kg",
+      "materiale": "Carta vergata, legatura in vitello maculato e marocchino rosso",
+      "in_evidenza": false,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-02-01T10:00:00Z",
+      "aggiornato_il": "2025-02-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 9,
+    "fields": {
+      "titolo": "Lettera Autografa di Giuseppe Garibaldi",
+      "slug": "lettera-autografa-garibaldi",
+      "tipo": "documento",
+      "categoria": 6,
+      "autore": "Giuseppe Garibaldi",
+      "editore_produttore": "",
+      "anno_circa": "1867",
+      "periodo": 5,
+      "provenienza": "Famiglia del destinatario, Genova",
+      "lingua": "Italiano",
+      "descrizione_breve": "Lettera autografa firmata di Giuseppe Garibaldi datata Caprera, 14 marzo 1867. Contenuto politico relativo alla questione romana. Con busta originale timbrata.",
+      "descrizione": "Straordinaria lettera autografa firmata di Giuseppe Garibaldi, scritta da Caprera il 14 marzo 1867 e indirizzata a un esponente politico genovese di cui si conserva il cognome solo parzialmente.\n\nLa lettera, di due facciate su un foglio doppio, tratta della questione romana in un momento cruciale: pochi mesi prima della spedizione dell'Agro Romano e della battaglia di Mentana. Garibaldi esprime con vigore le sue posizioni sulla necessità di completare l'unità d'Italia con la conquista di Roma, lamentando i tentennamenti del governo Rattazzi.\n\nLa scrittura è quella caratteristica di Garibaldi: grande, energica, con lettere inclinate verso destra. La firma è chiara e ben leggibile. La busta originale reca il timbro postale di Maddalena del 15 marzo 1867 e quello di arrivo di Genova del 17 marzo.\n\nDocumento di eccezionale interesse storico, conservato dalla famiglia del destinatario fino alla cessione alla collezione da cui proviene. Include perizia calligrafica e storica redatta da uno storico del Risorgimento.",
+      "note_conservazione": "Carta leggermente brunita per l'età. Piega centrale da apertura. Busta con piccola mancanza al lembo di chiusura. Inchiostro ben leggibile. Perizia allegata.",
+      "stato_conservazione": "buono",
+      "dimensioni": "Foglio aperto: 28 × 22 cm. Busta: 14 × 10 cm",
+      "peso": "15 g",
+      "materiale": "Carta, inchiostro ferro-gallico",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-02-05T10:00:00Z",
+      "aggiornato_il": "2025-02-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 10,
+    "fields": {
+      "titolo": "Orologio da Tavolo in Bronzo Dorato",
+      "slug": "orologio-tavolo-bronzo-dorato",
+      "tipo": "oggetto",
+      "categoria": 5,
+      "autore": "Manifattura francese",
+      "editore_produttore": "Parigi",
+      "anno_circa": "circa 1820",
+      "periodo": 5,
+      "provenienza": "Palazzo nobiliare, Piemonte",
+      "lingua": "",
+      "descrizione_breve": "Raffinato orologio da tavolo in bronzo dorato stile Impero con cassa decorata da figure allegoriche. Movimento a pendolo con scappamento ad ancora. Quadrante in smalto bianco.",
+      "descrizione": "Elegante orologio da tavolo di produzione parigina, databile al secondo decennio del XIX secolo nel pieno dello stile Impero. La cassa in bronzo dorato a fuoco presenta una ricca decorazione allegorica: sul fronte, una figura femminile drapeggiata rappresentante la Filosofia regge una fiaccola accanto a un'anfora; i fianchi sono decorati con ghirlande di alloro e palmette.\n\nIl quadrante in smalto bianco con numeri romani neri è firmato dal movimento. Le lancette in bronzo dorato cesellato sono in stile a foglia. Il movimento a pendolo con scappamento ad ancora e suoneria delle ore e dei quarti su campana è in buone condizioni di funzionamento, seppur necessiti di revisione professionale.\n\nLa base è in marmo nero con bordo in bronzo dorato. L'insieme è in perfetta armonia stilistica con i canoni del gusto neoclassico napoleonico.\n\nProveniente da un palazzo nobiliare piemontese dove l'orologio era documentato per lo meno dalla seconda metà dell'Ottocento.",
+      "note_conservazione": "Doratura in buono stato con normale usura. Smalto del quadrante con una piccola scheggia al margine inferiore (non visibile frontalmente). Movimento necessita revisione.",
+      "stato_conservazione": "buono",
+      "dimensioni": "45 × 18 × 12 cm",
+      "peso": "4,2 kg",
+      "materiale": "Bronzo dorato a fuoco, smalto, marmo nero",
+      "in_evidenza": false,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-02-08T10:00:00Z",
+      "aggiornato_il": "2025-02-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 11,
+    "fields": {
+      "titolo": "Incunabolo — Naturalis Historia di Plinio",
+      "slug": "incunabolo-naturalis-historia-plinio",
+      "tipo": "libro",
+      "categoria": 3,
+      "autore": "Gaio Plinio Secondo (Plinio il Vecchio)",
+      "editore_produttore": "Nicolas Jenson, Venezia",
+      "anno_circa": "1472",
+      "periodo": 1,
+      "provenienza": "Collezione privata svizzera",
+      "lingua": "Latino",
+      "descrizione_breve": "Rarissima prima edizione della Naturalis Historia stampata da Nicolas Jenson a Venezia nel 1472. Uno dei più importanti incunaboli scientifici. Legatura del XVI secolo.",
+      "descrizione": "Eccezionale esemplare della prima edizione della Naturalis Historia di Plinio il Vecchio stampata dal grande tipografo veneziano Nicolas Jenson nel 1472, considerata una delle prime e più importanti edizioni a stampa di un testo scientifico classico.\n\nJenson, originario di Tours e formatosi a Magonza con gli allievi diretti di Gutenberg, aveva già rivoluzionato la tipografia europea con la creazione del carattere tondo veneziano che porta il suo nome e che ispirerà secoli di tipografia. Questa edizione della Naturalis Historia è considerata tra i suoi capolavori tecnici.\n\nIl volume è in gotica, con spazi per i capilettera miniati a mano in rosso e blu alternati, caratteristica delle più belle edizioni di Jenson. Molti capilettera sono stati effettivamente riempiti da una mano coeva.\n\nLa legatura del XVI secolo in assi di legno rivestite in pelle di scrofa con impressioni a secco geometriche è robusta e ben conservata. Due fermagli in ottone (uno mancante) completavano la chiusura.\n\nDi eccezionale rarità bibliografica: il censimento ISTC registra meno di 200 esemplari noti in tutto il mondo.",
+      "note_conservazione": "Legatura del XVI sec. solida. Primo fascicolo con restauro antico professionale al margine. Capilettera miniati vivaci. Un fermaglio mancante. Di eccezionale rarità.",
+      "stato_conservazione": "discreto",
+      "dimensioni": "34 × 24 × 8 cm",
+      "peso": "2,8 kg",
+      "materiale": "Carta, legatura in assi di legno e pelle di scrofa",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": false,
+      "creato_il": "2025-02-10T10:00:00Z",
+      "aggiornato_il": "2025-02-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalogo.oggetto",
+    "pk": 12,
+    "fields": {
+      "titolo": "Veduta di Venezia — Canaletto",
+      "slug": "veduta-venezia-canaletto",
+      "tipo": "stampa",
+      "categoria": 4,
+      "autore": "Antonio Canal detto il Canaletto",
+      "editore_produttore": "Joseph Wagner, Venezia",
+      "anno_circa": "circa 1742",
+      "periodo": 4,
+      "provenienza": "Grand Tour, collezione inglese",
+      "lingua": "",
+      "descrizione_breve": "Acquaforte originale di Canaletto raffigurante il Canal Grande verso Rialto. Dalla serie delle vedute pubblicate da Joseph Wagner. Prova d'artista con margini eccezionali.",
+      "descrizione": "Acquaforte originale di Antonio Canal detto il Canaletto (1697-1768), raffigurante una veduta del Canal Grande in direzione del Ponte di Rialto vista dalla Riva del Carbon, con le gondole e il traffico fluviale in primo piano.\n\nLa stampa appartiene alla celebre serie di 31 vedute veneziane incise dallo stesso Canaletto e pubblicate dall'editore veneziano Joseph Wagner intorno al 1742. Si tratta di una prova d'artista, riconoscibile per la qualità eccezionale dell'incisione e per i margini molto ampi che escludono la presenza di testo a tergo.\n\nIl segno grafico è di straordinaria finezza: Canaletto utilizza l'acquaforte con la stessa libertà del disegno a penna, creando effetti luminosi e atmosferici che rendono perfettamente la luce peculiare di Venezia. Le architetture sono precise come quelle di un vedutista ma animate da una vibrazione pittorica unica.\n\nConservata in una cartella della fine del XVIII secolo con nota manoscritta in inglese che la riferisce a un Grand Tour compiuto nel 1778.",
+      "note_conservazione": "Eccellente stato di conservazione. Margini larghi e integri. Carta bianca e fresca. Toni dell'inchiostro uniformi. Piccola nota manoscritta al verso (non visibile frontalmente).",
+      "stato_conservazione": "eccellente",
+      "dimensioni": "Battuta: 29 × 43 cm. Foglio: 38 × 54 cm",
+      "peso": "120 g",
+      "materiale": "Acquaforte su carta vergata",
+      "in_evidenza": true,
+      "pubblicato": true,
+      "disponibile": true,
+      "creato_il": "2025-02-12T10:00:00Z",
+      "aggiornato_il": "2025-02-12T10:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Messaggio inviato — {{ SITO_NOME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 py-24 text-center">
+  <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+    </svg>
+  </div>
+  <h1 class="heading text-3xl text-stone-900 mb-3">Messaggio ricevuto!</h1>
+  <p class="text-stone-500 text-lg mb-8">
+    Grazie per averci scritto. Ti risponderemo al più presto, generalmente entro 24–48 ore.
+  </p>
+  <div class="flex flex-wrap justify-center gap-4">
+    <a href="{% url 'catalogo:lista' %}"
+       class="px-8 py-3 bg-amber-800 hover:bg-amber-700 text-white font-medium rounded-xl transition-colors">
+      Torna al catalogo
+    </a>
+    <a href="{% url 'core:homepage' %}"
+       class="px-8 py-3 border border-stone-200 text-stone-600 font-medium rounded-xl hover:bg-stone-50 transition-colors">
+      Vai alla homepage
+    </a>
+  </div>
+</div>
+{% endblock %}

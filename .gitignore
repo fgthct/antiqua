@@ -1,0 +1,10 @@
+.env
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
+logs/
+.DS_Store
+node_modules/
+theme/static_src/node_modules/

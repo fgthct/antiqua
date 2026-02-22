@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Contattaci — {{ SITO_NOME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+  <!-- Header -->
+  <div class="max-w-xl mb-12">
+    <p class="text-amber-700 text-xs font-semibold uppercase tracking-widest mb-2">Scrivici</p>
+    <h1 class="heading text-3xl md:text-4xl text-stone-900 mb-3">Contattaci</h1>
+    <p class="text-stone-500 leading-relaxed">
+      Hai domande su un pezzo del catalogo, vuoi richiedere una stima o cerchi qualcosa di specifico?
+      Siamo a tua disposizione.
+    </p>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-10">
+
+    <!-- ── FORM ──────────────────────────────────────────── -->
+    <div class="lg:col-span-2">
+      <form method="POST" novalidate class="bg-white rounded-2xl border border-stone-200 shadow-sm p-8">
+        {% csrf_token %}
+
+        <!-- Nome e Cognome -->
+        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">
+              {{ form.nome.label }}
+            </label>
+            {{ form.nome }}
+            {% if form.nome.errors %}
+            <p class="mt-1 text-xs text-red-600">{{ form.nome.errors|join:", " }}</p>
+            {% endif %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">
+              {{ form.cognome.label }}
+            </label>
+            {{ form.cognome }}
+            {% if form.cognome.errors %}
+            <p class="mt-1 text-xs text-red-600">{{ form.cognome.errors|join:", " }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Email e Telefono -->
+        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">
+              {{ form.email.label }}
+            </label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <p class="mt-1 text-xs text-red-600">{{ form.email.errors|join:", " }}</p>
+            {% endif %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1.5">
+              {{ form.telefono.label }}
+              <span class="text-stone-400 font-normal">(opzionale)</span>
+            </label>
+            {{ form.telefono }}
+          </div>
+        </div>
+
+        <!-- Oggetto di riferimento -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-stone-700 mb-1.5">
+            {{ form.oggetto_riferimento.label }}
+            <span class="text-stone-400 font-normal">(opzionale)</span>
+          </label>
+          {{ form.oggetto_riferimento }}
+          <p class="mt-1 text-xs text-stone-400">
+            Se la tua domanda riguarda un pezzo specifico del catalogo, indicalo qui.
+          </p>
+        </div>
+
+        <!-- Messaggio -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-stone-700 mb-1.5">
+            {{ form.messaggio.label }}
+          </label>
+          {{ form.messaggio }}
+          {% if form.messaggio.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ form.messaggio.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Privacy -->
+        <p class="text-xs text-stone-400 mb-6">
+          Inviando questo modulo acconsenti al trattamento dei tuoi dati personali
+          per rispondere alla tua richiesta, nel rispetto della Privacy Policy.
+        </p>
+
+        <button type="submit"
+                class="w-full sm:w-auto px-10 py-3.5 bg-amber-800 hover:bg-amber-700
+                       text-white font-semibold rounded-xl transition-colors shadow-sm
+                       flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+          Invia messaggio
+        </button>
+      </form>
+    </div>
+
+    <!-- ── INFO CONTATTI ─────────────────────────────────── -->
+    <div class="space-y-5">
+
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+        <h3 class="heading text-lg text-stone-900 mb-4">Dove siamo</h3>
+        <ul class="space-y-4 text-sm text-stone-600">
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-stone-700 mb-0.5">Email</p>
+              <a href="mailto:{{ SITO_EMAIL }}" class="text-amber-800 hover:text-amber-600 transition-colors">
+                {{ SITO_EMAIL }}
+              </a>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-stone-700 mb-0.5">Telefono</p>
+              <span>{{ SITO_TELEFONO }}</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-stone-700 mb-0.5">Indirizzo</p>
+              <span>{{ SITO_INDIRIZZO }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-amber-50 rounded-2xl border border-amber-100 p-6">
+        <h3 class="heading text-base text-stone-900 mb-2">Tempi di risposta</h3>
+        <p class="text-sm text-stone-600">
+          Rispondiamo generalmente entro <strong>24–48 ore</strong> nei giorni lavorativi.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% block extra_js %}
+<script>
+  // Pre-compila il campo "riguardo a" se arriva da una pagina dettaglio
+  const params = new URLSearchParams(window.location.search);
+  const oggetto = params.get('oggetto');
+  if (oggetto) {
+    const field = document.querySelector('input[name="oggetto_riferimento"]');
+    if (field && !field.value) field.value = oggetto;
+  }
+</script>
+{% endblock %}
+
+{% endblock %}

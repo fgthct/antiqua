@@ -1,0 +1,7 @@
+Django>=5.1,<5.2
+django-tailwind==3.8.0
+django-filter==24.3
+Pillow>=10.0
+whitenoise[brotli]>=6.7
+python-decouple>=3.8
+django-browser-reload>=1.13
